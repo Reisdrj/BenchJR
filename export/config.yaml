@@ -1,0 +1,65 @@
+# ---- entrada / saída ----
+input: src/config/execution_all.json          # pode ser sobrescrito pela CLI
+output: export/tabela_resultados_entrega.tex
+# output_summary_csv: export/resumo.csv          # opcional; padrão: <output>_resumo.csv
+# output_tests_csv: export/testes.csv            # opcional; padrão: <output>_testes.csv
+dataset: career_builder
+
+# ---- linhas (modelos) ----
+# TODOS os modelos abaixo aparecem na tabela com a média de cada métrica.
+models: [cosine, userknn, most_popular, autoencoder, dpgnn, careerBERT, ensemble, lightgcn, lightfm]
+model_labels:
+  cosine: Cosine
+  userknn: UserKNN
+  most_popular: Most Popular
+  autoencoder: Autoencoder
+  dpgnn: DPGNN
+  careerBERT: CareerBERT
+  ensemble: Ensemble
+  lightgcn: LightGCN
+  lightfm: LightFM
+model_header: Modelo
+sort_by: null                  # só o NOME da métrica (ex.: "ndcg"); ordena pela média em @k, decrescente
+
+# ---- colunas (métricas) ----
+metrics: [precision, recall, f1, ndcg, hr, mrr, coverage, diversity, novelty]   # f1 = F1 das médias de precision/recall do fold
+k: 20                          # único corte analisado
+metric_labels:
+  ndcg: nDCG
+lower_is_better: []            # métricas em que MENOR é melhor (nenhuma aqui)
+
+# ---- teste estatístico ----
+# Para CADA métrica, são testados entre si os `top_n_tested` modelos de maior média
+# (o conjunto pode mudar de uma métrica para outra). null = testar todos os modelos exibidos.
+# Defina N antes de olhar os resultados; N=3 é o recomendado com poucos folds.
+top_n_tested: 3
+alpha: 0.05                    # nível family-wise (a correção é aplicada por métrica)
+comparison: best_vs_all        # best_vs_all: melhor vs cada outro do top-N (m = N-1)
+                               # all_pairs: todos os pares do top-N (m = N(N-1)/2), mais rigoroso
+correction: holm               # holm | bonferroni
+
+# ---- símbolos na tabela (LaTeX em modo matemático, sem $) ----
+# ATENÇÃO: use ASPAS SIMPLES no YAML para a barra invertida não ser interpretada.
+# Só modelos que GANHARAM ou EMPATARAM recebem símbolo; quem perdeu fica sem símbolo.
+symbol_win: '\uparrow'         # melhor modelo, significativamente superior aos outros testados
+symbol_tie: '\approx'          # sem diferença significativa em relação ao melhor
+# alternativas (exigem \usepackage{amssymb}): '\blacktriangle' / '\bullet'
+
+# ---- apenas no CSV de resumo (NÃO aparecem na tabela) ----
+confidence_level: null         # null -> 1 - alpha
+ci_method: t                   # t | nadeau_bengio
+
+# ---- formatação ----
+orientation: portrait          # portrait | landscape (sidewaystable)
+font_size: small
+decimals: 3
+multiplier: 1                  # 100 para exibir em %
+bold_best: true                # negrito na maior média da coluna
+fit_width: true
+table_width: auto
+fit_mode: exact                # exact: \resizebox | shrink: adjustbox
+tabcolsep: 4
+position: htbp
+caption: "Resultados @20 (média sobre os 7 splits)."
+label: tab:resultados
+standalone: false

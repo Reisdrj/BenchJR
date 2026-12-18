@@ -1,0 +1,4 @@
+output_root: models/MOST_POPULAR/dataset
+params:
+  n_recommendations: 20
+  exclude_seen: true

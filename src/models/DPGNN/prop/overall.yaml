@@ -1,0 +1,29 @@
+# Device
+use_gpu: True
+gpu_id: 1
+
+# Training
+learner: Adam
+epochs: 3000 # 300
+eval_step: 1
+stopping_step: 5
+clip_grad_norm: ~
+
+# Evaluation
+topk: [5]
+valid_metric: r@5
+
+# DataLoader
+num_workers: 8
+pin_memory: True
+
+# General
+checkpoint_dir: ./saved/
+dataset_path: ./dataset/
+
+loss_decimal_place: 4
+metric_decimal_place: 4
+
+# Repreducibility
+seed: 42
+reproducibility: True

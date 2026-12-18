@@ -1,0 +1,22 @@
+# Model
+embedding_size: 64
+n_layers: 5
+reg_weight: 1e-05
+mutual_weight: 0.1
+temperature: 0.2
+
+ADD_BERT: True
+BERT_embedding_size: 384
+BERT_output_size: 32
+
+# Training
+learning_rate: 0.008
+epochs: 10
+
+# Save results
+metrics_output_file: logs/evaluation_results.txt
+
+# General
+train_batch_size: 64
+eval_batch_size: 4096
+

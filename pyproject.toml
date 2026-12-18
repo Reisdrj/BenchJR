@@ -1,0 +1,45 @@
+[project]
+name = "benchmark"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Reisdrj", email = "davireisjesus@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "accelerate>=0.33.0",
+    "bitsandbytes>=0.50.2",
+    "datasets>=5.0.1",
+    "deepspeed>=0.19.6",
+    "faiss-cpu>=1.15.0",
+    "gensim>=4.4.0",
+    "importlib>=1.0.4",
+    "ipykernel>=7.3.0",
+    "kernels>=0.12.3",
+    "lightfm-next>=1.19.0",
+    "llm2vec",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "peft>=0.12.0",
+    "protobuf>=7.36.2",
+    "pyarrow>=25.0.1",
+    "pyyaml>=6.0.3",
+    "scikit-learn>=1.7.2",
+    "scipy>=1.15.3",
+    "sentence-transformers>=5.7.0",
+    "sentencepiece>=0.2.3",
+    "torch>=2.13.0",
+    "torch-geometric>=2.8.0.post1",
+    "transformers==4.44.2",
+]
+
+[project.scripts]
+benchmark = "benchmark.main:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+llm2vec = { git = "https://github.com/McGill-NLP/llm2vec.git" }

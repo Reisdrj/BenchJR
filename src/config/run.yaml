@@ -1,0 +1,39 @@
+# config/run.yaml
+#
+# Config de execução: define o dataset e QUAL modelo rodar.
+# As peculiaridades de cada modelo (params, output_root) vivem em
+# config/models/<model.name>.yaml e são carregadas automaticamente pela
+# main.py — não é preciso listar todos os modelos aqui.
+#
+# Para trocar de modelo, troque só model.name (ex: "glrec") e garanta que
+# exista config/models/glrec.yaml.
+
+datasets:
+  - name: career_builder
+    loader: career_builder
+    sources:
+      resumes_source: data/users.tsv
+      jobs_source: data/jobs.tsv
+      interactions_source: data/appsn.tsv
+      user_history_source: data/user_history.tsv
+      window_dates_source: data/window_dates.tsv # obrigatório p/ career_builder
+
+  # - name: outro_dataset
+  #   loader: base
+  #   sources:
+  #     resumes_path: data/resumes.csv
+  #     jobs_path: data/jobs.csv
+  #     interactions_path: data/interactions.csv
+
+models:
+  #  - name: most_popular
+  #  - name: lightgcn
+  #  - name: dpgnn
+   - name: cosine
+  #  - name: nmf ########## OFF
+  #  - name: ensemble
+  #  - name: careerBERT
+  #  - name: itemknn ######### OFF
+  #  - name: userknn
+  #  - name: autoencoder
+  #  - name: lightfm

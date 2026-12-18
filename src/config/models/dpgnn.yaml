@@ -1,0 +1,7 @@
+# config/models/dpgnn.yaml
+#
+# Peculiaridades do modelo DPGNN. Carregado automaticamente pela main.py
+# quando run.yaml tem model.name: dpgnn.
+
+output_root: models/DPGNN/dataset   # cada window escreve em <output_root>/window_<id>/
+params: {}                          # repassado como kwargs extras pro main_process

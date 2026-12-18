@@ -1,0 +1,2 @@
+output_root: models/LIGHTGCN/dataset   # cada window escreve em <output_root>/window_<id>/
+params: {}
